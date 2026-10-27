@@ -1,3 +1,9 @@
 .wrangler/
 .DS_Store
 node_modules/
+.local/
+.env*
+!.env.example
+.vercel/
+public/
+test-results/
