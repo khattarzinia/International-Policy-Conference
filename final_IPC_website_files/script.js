@@ -254,12 +254,12 @@
       "shortLoc": "IPC Finals · Cambridge",
       "year": "2027",
       "theme": "IPC 2027 Finals",
-      "title": "Cambridge, Massachusetts — IPC Spring 2027 Finals",
+      "title": "Cambridge, Massachusetts — IPC 2027 Finals",
       "origin": "Cambridge, Massachusetts, USA",
       "story": "Where top high school and collegiate finalists from around the world convene to present policy briefs and face executive Q&A.",
       "credit": "International Policy Conference Archive",
       "license": "IPC Archive",
-      "sourceUrl": "#stages"
+      "sourceUrl": "./competition/#stages"
     },
     {
       "id": "21",
@@ -1124,30 +1124,7 @@
   pmClose?.addEventListener("click", closePrintModal);
   printModal?.addEventListener("click", e => { if (e.target === printModal) closePrintModal(); });
 
-  const sourcesModal = document.getElementById("sources-modal");
-  const sourcesGrid = document.getElementById("sources-grid");
-  const sourcesClose = document.getElementById("sources-close");
   const footerSourcesList = document.getElementById("footer-sources-list");
-
-  if (sourcesGrid) {
-    ARCHIVE_PRINTS.forEach((item, idx) => {
-      const card = document.createElement("div");
-      card.className = "source-entry";
-      const isExt = item.sourceUrl.startsWith("http");
-      card.innerHTML = `
-        <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async">
-        <div>
-          <div class="source-entry-title">${item.id}. ${item.title}</div>
-          <div class="source-entry-origin">Origin: ${item.origin} (${item.year})</div>
-          <div class="source-entry-credit">Source: ${item.credit} · ${item.license}${isExt ? ` · <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a>` : ""}</div>
-        </div>`;
-      card.querySelector("img")?.addEventListener("click", () => {
-        sourcesModal?.classList.remove("open");
-        openPrintModal(idx);
-      });
-      sourcesGrid.appendChild(card);
-    });
-  }
   if (footerSourcesList) {
     ARCHIVE_PRINTS.forEach(item => {
       const li = document.createElement("li");
@@ -1157,13 +1134,9 @@
     });
   }
 
-  sourcesClose?.addEventListener("click", () => sourcesModal?.classList.remove("open"));
-  sourcesModal?.addEventListener("click", e => { if (e.target === sourcesModal) sourcesModal.classList.remove("open"); });
-
   window.addEventListener("keydown", e => {
     if (e.key === "Escape") {
       closePrintModal();
-      sourcesModal?.classList.remove("open");
     } else if (printModal?.classList.contains("open")) {
       if (e.key === "ArrowRight") openPrintModal(modalIdx + 1);
       if (e.key === "ArrowLeft") openPrintModal(modalIdx - 1);
@@ -1385,7 +1358,7 @@
       if (pauseSpin) autoSpin = false;
       exampleBtns.forEach((btn, i) => btn.classList.toggle("is-active", i === idx));
       if (globeCoordsEl) {
-        globeCoordsEl.textContent = `${loc.label} — ${loc.name.toUpperCase()} · ${loc.topic.toUpperCase()}`;
+        globeCoordsEl.textContent = loc.label;
       }
     };
 
